@@ -1,0 +1,820 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background: #050505;
+    color: #00ff88;
+    font-family: "Courier New", monospace;
+}
+
+#app {
+    width: 100%;
+    height: 100%;
+}
+
+.screen {
+    width: 100%;
+    height: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+.screen.active {
+    display: flex;
+}
+
+.terminal {
+    width: min(850px, 90%);
+    padding: 35px;
+    border: 1px solid #00ff88;
+    border-radius: 12px;
+    background: rgba(0, 20, 10, 0.35);
+    box-shadow:
+        0 0 20px rgba(0, 255, 136, 0.25),
+        inset 0 0 30px rgba(0, 255, 136, 0.05);
+}
+
+.terminal-title {
+    font-size: 24px;
+    margin-bottom: 30px;
+    letter-spacing: 3px;
+}
+
+#terminalText {
+    min-height: 30px;
+    font-size: 18px;
+}
+
+.loader {
+    width: 100%;
+    height: 10px;
+    margin-top: 30px;
+    border: 1px solid #00ff88;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.loader-bar {
+    width: 0%;
+    height: 100%;
+    background: #00ff88;
+    box-shadow: 0 0 15px #00ff88;
+    transition: width 0.1s linear;
+}
+
+#percentage {
+    margin-top: 12px;
+    text-align: right;
+    font-size: 16px;
+}
+
+@media (max-width: 600px) {
+    .terminal {
+        padding: 22px;
+    }
+
+    .terminal-title {
+        font-size: 16px;
+        letter-spacing: 2px;
+    }
+
+    #terminalText {
+        font-size: 14px;
+    }
+}
+
+/* ==============================
+   SYSTEM SCAN
+============================== */
+
+#scanScreen .terminal {
+    border-color: #00ff88;
+}
+
+#scanText {
+    margin-bottom: 20px;
+    font-size: 18px;
+    min-height: 28px;
+}
+
+.scan-list {
+    min-height: 150px;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.scan-line {
+    opacity: 0;
+    animation: scanAppear 0.3s forwards;
+}
+
+@keyframes scanAppear {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ==============================
+   DEVICE COMPROMISED SCREEN
+============================== */
+
+#warningScreen {
+    background:
+        radial-gradient(circle at center, #250000 0%, #080000 45%, #000000 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+#warningScreen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 3px,
+            rgba(255, 0, 0, 0.04) 4px
+        );
+    pointer-events: none;
+}
+
+.warning-box {
+    position: relative;
+    z-index: 2;
+
+    width: min(900px, 92%);
+    padding: 55px 35px;
+
+    text-align: center;
+
+    border: 3px solid red;
+
+    background: rgba(20, 0, 0, 0.75);
+
+    box-shadow:
+        0 0 25px red,
+        0 0 70px rgba(255, 0, 0, 0.45),
+        inset 0 0 35px rgba(255, 0, 0, 0.15);
+
+    animation: warningPulse 1s infinite alternate;
+}
+
+/* BIG WARNING ICON */
+
+.warning-icon {
+    font-size: clamp(90px, 15vw, 170px);
+    line-height: 1;
+
+    margin-bottom: 25px;
+
+    animation: warningShake 0.12s infinite alternate;
+}
+
+/* TITLE */
+
+.warning-box h1 {
+    font-size: clamp(32px, 7vw, 75px);
+
+    color: red;
+
+    letter-spacing: 6px;
+
+    text-shadow:
+        0 0 10px red,
+        0 0 30px red;
+
+    animation: glitchText 0.7s infinite;
+}
+
+/* SUBTITLE */
+
+.warning-subtitle {
+    margin-top: 18px;
+
+    font-size: 18px;
+
+    letter-spacing: 6px;
+
+    color: #ffffff;
+}
+
+/* ACCESS LIST */
+
+.access-list {
+    margin-top: 35px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    text-align: left;
+
+    font-size: 17px;
+
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.access-list div {
+    padding: 12px 16px;
+
+    border-left: 4px solid red;
+
+    background: rgba(255, 0, 0, 0.08);
+
+    box-shadow: inset 0 0 15px rgba(255, 0, 0, 0.05);
+}
+
+.access-list span {
+    float: right;
+
+    color: red;
+
+    font-weight: bold;
+
+    text-shadow: 0 0 10px red;
+}
+
+
+/* ==============================
+   ANIMATIONS
+============================== */
+
+@keyframes warningPulse {
+
+    from {
+        box-shadow:
+            0 0 20px red,
+            0 0 50px rgba(255, 0, 0, 0.3);
+    }
+
+    to {
+        box-shadow:
+            0 0 40px red,
+            0 0 100px rgba(255, 0, 0, 0.6);
+    }
+
+}
+
+@keyframes warningShake {
+
+    from {
+        transform: translateX(-3px) rotate(-2deg);
+    }
+
+    to {
+        transform: translateX(3px) rotate(2deg);
+    }
+
+}
+
+@keyframes glitchText {
+
+    0% {
+        transform: translateX(0);
+    }
+
+    20% {
+        transform: translateX(-2px);
+    }
+
+    40% {
+        transform: translateX(2px);
+    }
+
+    60% {
+        transform: translateX(-1px);
+    }
+
+    80% {
+        transform: translateX(1px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+
+}
+
+/* ==============================
+   ACCESS DETAILS — CINEMATIC
+============================== */
+
+#accountScreen {
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 50% 40%, #062416 0%, #020805 45%, #000000 100%);
+}
+
+/* Scan lines */
+
+#accountScreen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 4px,
+            rgba(0, 255, 136, 0.035) 5px
+        );
+
+    pointer-events: none;
+}
+
+/* Moving glow */
+
+#accountScreen::after {
+    content: "";
+
+    position: absolute;
+
+    width: 500px;
+    height: 500px;
+
+    background: rgba(0, 255, 136, 0.08);
+
+    filter: blur(100px);
+
+    animation: accessGlow 4s ease-in-out infinite alternate;
+
+    pointer-events: none;
+}
+
+.account-box {
+    position: relative;
+    z-index: 2;
+
+    width: min(720px, 92%);
+
+    padding: 45px;
+
+    border: 1px solid #00ff88;
+
+    background: rgba(0, 12, 7, 0.88);
+
+    box-shadow:
+        0 0 25px rgba(0, 255, 136, 0.3),
+        0 0 80px rgba(0, 255, 136, 0.12),
+        inset 0 0 40px rgba(0, 255, 136, 0.04);
+
+    animation: accountAppear 0.7s ease-out;
+}
+
+/* Top status */
+
+.account-box::before {
+    content: "● SECURE TERMINAL";
+
+    display: block;
+
+    margin-bottom: 25px;
+
+    color: #00ff88;
+
+    font-size: 12px;
+
+    letter-spacing: 3px;
+
+    opacity: 0.8;
+}
+
+.account-title {
+    font-size: clamp(28px, 5vw, 45px);
+
+    color: #ffffff;
+
+    letter-spacing: 5px;
+
+    text-shadow: 0 0 15px rgba(255,255,255,0.4);
+
+    margin-bottom: 35px;
+}
+
+/* Account rows */
+
+.account-row {
+    display: grid;
+
+    grid-template-columns: 140px 1fr;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 22px 18px;
+
+    margin-bottom: 12px;
+
+    border: 1px solid rgba(0, 255, 136, 0.18);
+
+    background: rgba(0, 255, 136, 0.035);
+
+    transition: 0.25s;
+}
+
+.account-row:hover {
+    border-color: #00ff88;
+
+    background: rgba(0, 255, 136, 0.08);
+
+    transform: translateX(5px);
+}
+
+.account-row span {
+    color: #00ff88;
+
+    font-size: 13px;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+}
+
+.account-row strong {
+    color: #ffffff;
+
+    font-size: 17px;
+
+    font-weight: normal;
+
+    word-break: break-all;
+}
+
+/* Reveal button */
+
+#revealButton {
+    position: relative;
+
+    width: 100%;
+
+    margin-top: 25px;
+
+    padding: 17px;
+
+    border: 1px solid #00ff88;
+
+    background: transparent;
+
+    color: #00ff88;
+
+    font-family: "Courier New", monospace;
+
+    font-size: 16px;
+
+    letter-spacing: 3px;
+
+    cursor: pointer;
+
+    overflow: hidden;
+
+    transition: 0.3s;
+}
+
+#revealButton:hover {
+    background: #00ff88;
+
+    color: #000000;
+
+    box-shadow:
+        0 0 20px #00ff88,
+        0 0 50px rgba(0, 255, 136, 0.35);
+}
+
+#revealButton:active {
+    transform: scale(0.98);
+}
+
+/* Fake password glow */
+
+#fakePassword {
+    color: #00ff88 !important;
+
+    text-shadow: 0 0 10px #00ff88;
+}
+
+/* Simulation label */
+
+.simulation-label {
+    margin-top: 25px;
+
+    text-align: center;
+
+    color: #777;
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+}
+
+/* Animations */
+
+@keyframes accountAppear {
+
+    from {
+        opacity: 0;
+        transform: scale(0.94) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+
+}
+
+@keyframes accessGlow {
+
+    from {
+        transform: translate(-150px, -100px);
+    }
+
+    to {
+        transform: translate(150px, 100px);
+    }
+
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .account-box {
+        padding: 28px 20px;
+    }
+
+    .account-row {
+        grid-template-columns: 1fr;
+
+        gap: 8px;
+    }
+
+    .account-title {
+        letter-spacing: 3px;
+    }
+
+}
+
+/* ==============================
+   HACKER MESSAGE
+============================== */
+
+#messageScreen {
+    background: #000;
+}
+
+.message-box {
+    width: min(850px, 90%);
+    padding: 45px;
+
+    border-left: 3px solid #00ff88;
+
+    background: rgba(0, 20, 10, 0.35);
+
+    box-shadow: 0 0 40px rgba(0, 255, 136, 0.12);
+
+    font-family: "Courier New", monospace;
+}
+
+.message-terminal {
+    color: #00ff88;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+#hackerMessage {
+    color: #fff;
+    font-size: clamp(20px, 4vw, 32px);
+    line-height: 1.6;
+    min-height: 150px;
+}
+
+.fake-cursor {
+    display: inline-block;
+    color: #00ff88;
+    animation: cursorBlink 0.7s infinite;
+}
+
+@keyframes cursorBlink {
+    50% {
+        opacity: 0;
+    }
+}
+
+
+/* ==============================
+   FINAL REVEAL
+============================== */
+
+#finalScreen {
+    background:
+        radial-gradient(circle at center, #071f14 0%, #020604 45%, #000 100%);
+}
+
+.final-box {
+    width: min(800px, 90%);
+    text-align: center;
+    padding: 50px 30px;
+
+    animation: finalAppear 1s ease-out;
+}
+
+.final-emoji {
+    font-size: 90px;
+    margin-bottom: 20px;
+}
+
+.final-box h1 {
+    font-size: clamp(55px, 12vw, 120px);
+    color: #00ff88;
+    letter-spacing: 8px;
+
+    text-shadow:
+        0 0 15px #00ff88,
+        0 0 50px rgba(0, 255, 136, 0.5);
+}
+
+.final-box p {
+    margin-top: 20px;
+    font-size: 20px;
+    color: white;
+}
+
+.safe-text {
+    opacity: 0.65;
+    font-size: 15px !important;
+}
+
+.made-by {
+    margin-top: 45px;
+
+    font-size: 22px;
+    color: #00ff88;
+
+    letter-spacing: 3px;
+
+    text-shadow: 0 0 15px #00ff88;
+}
+
+@keyframes finalAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ==============================
+   MESSAGE + FINAL FIX
+============================== */
+
+#messageScreen,
+#finalScreen {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+}
+
+#messageScreen.screen,
+#finalScreen.screen {
+    display: none;
+}
+
+#messageScreen.screen.active,
+#finalScreen.screen.active {
+    display: flex;
+}
+
+.message-box {
+    position: relative;
+    z-index: 5;
+
+    width: min(850px, 90%);
+    padding: 45px;
+
+    background: rgba(0, 15, 8, 0.9);
+    border: 1px solid #00ff88;
+    border-left: 4px solid #00ff88;
+
+    box-shadow:
+        0 0 25px rgba(0, 255, 136, 0.3),
+        inset 0 0 30px rgba(0, 255, 136, 0.05);
+}
+
+.message-terminal {
+    color: #00ff88;
+    margin-bottom: 30px;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+#hackerMessage {
+    color: white;
+    font-size: clamp(20px, 4vw, 32px);
+    line-height: 1.6;
+    min-height: 150px;
+}
+
+.fake-cursor {
+    color: #00ff88;
+    font-size: 28px;
+    animation: cursorBlink 0.7s infinite;
+}
+
+#finalScreen {
+    background: #020604;
+}
+
+.final-box {
+    position: relative;
+    z-index: 5;
+
+    width: min(850px, 90%);
+    padding: 50px 30px;
+    text-align: center;
+}
+
+.final-emoji {
+    font-size: clamp(60px, 12vw, 110px);
+}
+
+.final-box h1 {
+    margin-top: 15px;
+
+    font-size: clamp(50px, 12vw, 120px);
+
+    color: #00ff88;
+    letter-spacing: 6px;
+
+    text-shadow:
+        0 0 15px #00ff88,
+        0 0 50px rgba(0, 255, 136, 0.5);
+}
+
+.final-box p {
+    margin-top: 18px;
+    color: white;
+    font-size: 20px;
+}
+
+.safe-text {
+    opacity: 0.6;
+    font-size: 15px !important;
+}
+
+.made-by {
+    margin-top: 45px;
+
+    color: #00ff88;
+    font-size: 22px;
+    letter-spacing: 3px;
+
+    text-shadow: 0 0 15px #00ff88;
+}
+
+@keyframes cursorBlink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .message-box {
+        padding: 25px;
+    }
+
+    .final-box {
+        padding: 30px 15px;
+    }
+
+    .made-by {
+        font-size: 17px;
+    }
+}

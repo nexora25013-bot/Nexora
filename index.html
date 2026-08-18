@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>For You</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main id="app">
+
+        <!-- LOADING SCREEN -->
+        <section class="screen active" id="loadingScreen">
+
+            <div class="terminal">
+
+                <div class="terminal-title">
+                    NEXORA // SECURITY TERMINAL
+                </div>
+
+                <div id="terminalText">
+                    Initializing secure connection...
+                </div>
+
+                <div class="loader">
+                    <div class="loader-bar" id="loaderBar"></div>
+                </div>
+
+                <div id="percentage">
+                    0%
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SYSTEM SCAN SCREEN -->
+        <section class="screen" id="scanScreen">
+
+            <div class="terminal">
+
+                <div class="terminal-title">
+                    SYSTEM SCAN
+                </div>
+
+                <div id="scanText">
+                    Preparing system scan...
+                </div>
+
+                <div class="scan-list" id="scanList"></div>
+
+            </div>
+
+        </section>
+
+        <!-- DATA TRANSFER SCREEN -->
+<section class="screen" id="transferScreen">
+
+    <div class="terminal">
+
+        <div class="terminal-title">
+            DATA TRANSFER
+        </div>
+
+        <div id="transferText">
+            Preparing simulated transfer...
+        </div>
+
+        <div class="loader">
+            <div class="loader-bar" id="transferBar"></div>
+        </div>
+
+        <div id="transferPercentage">
+            0%
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SIMULATED WARNING SCREEN -->
+<section class="screen" id="warningScreen">
+
+    <div class="warning-box">
+
+        <div class="warning-icon">⚠</div>
+
+        <h1>DEVICE COMPROMISED</h1>
+
+        <p class="warning-subtitle">
+            SIMULATION MODE
+        </p>
+
+        <div class="access-list">
+            <div>Camera Access: <span>SIMULATED</span></div>
+            <div>Photos Access: <span>SIMULATED</span></div>
+            <div>Activities: <span>SIMULATED</span></div>
+        </div>
+
+    
+
+</section>
+
+<!-- SIMULATED ACCOUNT SCREEN -->
+<section class="screen" id="accountScreen">
+
+    <div class="account-box">
+
+        <div class="account-title">
+            ACCESS DETAILS
+        </div>
+
+        <div class="account-row">
+            <span>Gmail</span>
+            <strong>user****@gmail.com</strong>
+        </div>
+
+        <div class="account-row">
+            <span>Password</span>
+
+            <strong id="fakePassword">
+                ***************
+            </strong>
+        </div>
+
+        <button id="revealButton">
+            TAP TO REVEAL
+        </button>
+
+        <div class="simulation-label">
+            SIMULATED DATA: Made BY Your HARSH 
+        </div>
+
+    
+
+</section>
+
+<!-- SIMULATED HACKER MESSAGE -->
+<section class="screen" id="messageScreen">
+
+    <div class="message-box">
+
+        <div class="message-terminal">
+            > CONNECTION ESTABLISHED
+        </div>
+
+        <div id="hackerMessage"></div>
+
+        <div class="fake-cursor">_</div>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL REVEAL -->
+<section class="screen" id="finalScreen">
+
+    <div class="final-box">
+
+        <div class="final-emoji">😂</div>
+
+        <h1>GOT YOU!</h1>
+
+        <p>This was only a harmless prank.</p>
+
+        <p class="safe-text">
+            Nothing was accessed, collected, or hacked.
+        </p>
+
+        <div class="made-by">
+            Made by Harshu 🥰🥰
+        </div>
+
+    </div>
+
+</section>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
